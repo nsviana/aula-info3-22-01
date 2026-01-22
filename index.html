@@ -1,0 +1,254 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Material - Introdução ao Flutter</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet" />
+    <style>
+        body {
+            background-color: #f5f5f5;
+        }
+        header {
+            background-color: #004d40;
+            color: white;
+            padding: 20px 0;
+        }
+        .header-text {
+            font-size: 14px;
+            line-height: 1.4;
+        }
+        .card-custom {
+            border-radius: 12px;
+        }
+    </style>
+</head>
+<body>
+
+<header class="text-center">
+    <h5 class="mb-1">MINISTÉRIO DA EDUCAÇÃO</h5>
+    <h6 class="mb-1">INSTITUTO FEDERAL DE EDUCAÇÃO, CIÊNCIA E TECNOLOGIA DO PIAUÍ – IFPI CAMPUS CAMPO MAIOR</h6>
+    <p class="mb-1 header-text">CURSO TÉCNICO EM INFORMÁTICA INTEGRADO AO MÉDIO (2025.01)</p>
+    <p class="mb-1 header-text">DISCIPLINA: TÓPICOS ESPECIAIS EM DESENVOLVIMENTO DE SISTEMAS</p>
+    <p class="header-text">PROFESSOR: NAIRON S. VIANA</p>
+</header>
+
+<div class="container mt-5">
+    <div class="row justify-content-center">
+        <div class="col-md-8">
+            <div class="card shadow-sm card-custom">
+                <div class="card-body p-4">
+
+                    <h4 class="text-center mb-3">Aula - Topicos Desenvolvimento de Sistemas (21/01/2026)</h4>
+
+                    <ul>
+                        <li>Construção do App Móvel usando o Plugin Flutter/Dart do VS Code</li>
+                        <li>Componentes/Widgets: ListView</li>
+                    </ul>
+					<h4>Código para download - main.dart</h4>
+                    <div class="text-center mt-4">
+                     <code>
+					 <pre style="text-align:left;">
+					 
+import 'package:app/receita.dart';
+import 'package:flutter/material.dart';
+
+void main() {
+  runApp(const MyApp());
+}
+
+class MyApp extends StatelessWidget {
+  const MyApp({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return MaterialApp(
+      title: 'Receita Flutter',
+      debugShowCheckedModeBanner: false,
+      home: const ReceitaPage(),
+    );
+  }
+}
+
+class ReceitaPage extends StatelessWidget {
+  const ReceitaPage({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    double w = MediaQuery.of(context).size.width;
+
+    return Scaffold(
+      appBar: AppBar(
+        title: const Text('Receita do Dia'),
+        backgroundColor: Colors.green,
+      ),
+      body: ListView.builder(
+        scrollDirection: Axis.vertical,
+        itemBuilder: (context, index) => desenhaReceita(w, receitas[index]),
+        itemCount: receitas.length,
+      ),
+    );
+  }
+
+  Widget desenhaReceita(double w, Receita r) {
+    return Container(
+      width: w,
+      decoration: BoxDecoration(
+        border: Border.all(color: Colors.green, width: 3),
+        borderRadius: BorderRadius.circular(12),
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          // Imagem
+          SizedBox(
+            width: w,
+            height: 180,
+            child: Image.asset(
+              '${r.imagem}',
+              fit: BoxFit.cover,
+            ),
+          ),
+
+          const SizedBox(height: 10),
+
+          // Título
+          Padding(
+            padding: EdgeInsets.symmetric(horizontal: 12),
+            child: Text(
+              '${r.titulo}',
+              style: TextStyle(
+                fontSize: 22,
+                fontWeight: FontWeight.bold,
+              ),
+            ),
+          ),
+
+          const SizedBox(height: 8),
+
+          // Curtidas
+          Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 12),
+            child: Row(
+              children: [
+                Icon(Icons.favorite, color: Colors.red),
+                SizedBox(width: 6),
+                Text('${r.curtidas}'),
+              ],
+            ),
+          ),
+
+          const SizedBox(height: 10),
+
+          // Descrição
+          Padding(
+            padding: EdgeInsets.symmetric(horizontal: 12),
+            child: Text(
+              '${r.texto}',
+              textAlign: TextAlign.justify,
+            ),
+          ),
+
+          const SizedBox(height: 16),
+
+          // Botões inferiores
+          Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 12),
+            child: Row(
+              mainAxisAlignment: MainAxisAlignment.end,
+              children: const [
+                Icon(Icons.share),
+                SizedBox(width: 20),
+                Icon(Icons.print),
+              ],
+            ),
+          ),
+
+          const SizedBox(height: 12),
+        ],
+      ),
+    );
+  }
+}
+					 </pre>
+					 </code>
+                    </div>
+					<h4>Código para download - receita.dart</h4>
+                    <div class="text-center mt-4">
+                     <code>
+					 <pre style="text-align:left;">
+					 
+class Receita {
+  String? titulo;
+  String? imagem;
+  String? curtidas;
+  String? texto;
+
+  Receita(
+    this.titulo,
+    this.imagem,
+    this.curtidas,
+    this.texto,
+  );
+}
+
+List<Receita> receitas = [
+  Receita(
+    'Lasanha Caseira',
+    'assets/prato-lasanha.png',
+    '120',
+    'Para preparar esta deliciosa lasanha caseira...',
+  ),
+  Receita(
+    'Pão de Queijo',
+    'assets/pao-de-queijo.png',
+    '200',
+    'Para preparar esta deliciosa receita de pao de queijo...',
+  ),
+  Receita(
+    'Risoto de Camarão',
+    'assets/risoto-de-camarao.png',
+    '20',
+    'Para preparar esta deliciosa receita de risoto de camarao...',
+  ),
+  Receita(
+    'Maria Isabel',
+    'assets/maria-isabel.png',
+    '480',
+    'Para preparar esta deliciosa receita de pao maria isabel...',
+  ),
+];
+					 </pre>
+					 </code>
+                    </div>
+        
+        </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+					<h4>Resultado</h4>
+                    <div class="text-center mt-4">
+                    <p style="text-align:center;">
+					<img src="resultado.png" width="18%" height="18%">
+					</p>
+					 
+                    </div>
+					
+					<h4>Exercício - para mensal - valor: 2,5pts</h4>
+                    <div class="text-center mt-4">
+                    <p style="text-align:center;">
+					Usar base de código da aula de hoje para construir uma lista de capitais, segundo o modelo de codigo da aula anterior<br>
+					O card de capitais do nordeste encontra-se no PDF da aula passada - imagem abaixo:<br>
+					<img src="card.png" width="18%" height="18%">
+					<br>
+					Construir uma lista com 5 cidades/capitais do nordeste
+					</p>
+					 
+                    </div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
